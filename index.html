@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyshine - Cuisine Camerounaise Authentique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0 C150,80 350,80 600,40 C850,0 1050,0 1200,40 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+        
+        .tagline {
+            font-size: 1.3em;
+            font-style: italic;
+            opacity: 0.95;
+            margin-top: 15px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1.2em;
+            color: #555;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: #1e7e34;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ffc107, #ff6b35);
+            border-radius: 2px;
+        }
+        
+        .plats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .plat-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .plat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .plat-image {
+            height: 250px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .plat-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .plat-image-placeholder {
+            font-size: 4em;
+            color: #ccc;
+        }
+        
+        .plat-content {
+            padding: 25px;
+        }
+        
+        .plat-name {
+            font-size: 1.8em;
+            color: #1e7e34;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .plat-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .story-section {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe8cc 100%);
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .story-text {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .contact-section {
+            text-align: center;
+            background: white;
+            padding: 50px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .contact-title {
+            font-size: 2em;
+            color: #1e7e34;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(30, 126, 52, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(30, 126, 52, 0.4);
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        .flag {
+            display: inline-block;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">KYSHINE</div>
+            <div class="tagline">La saveur authentique du Cameroun <span class="flag">🇨🇲</span></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            Bienvenue chez Kyshine ! Je vous propose une cuisine camerounaise authentique, 
+            préparée avec amour et passion dans le respect des traditions. 
+            Chaque plat est fait maison avec des ingrédients frais et de qualité.
+        </div>
+        
+        <h2 class="section-title">Nos Spécialités</h2>
+        
+        <div class="plats-grid">
+            <div class="plat-card">
+                <div class="plat-image">
+                    <img src="images/Ndole.jpg" alt="Ndolé">
+                    <!-- Remplacez URL_DE_VOTRE_IMAGE_NDOLE par le lien de votre photo -->
+                </div>
+                <div class="plat-content">
+                    <h3 class="plat-name">Ndolé</h3>
+                    <p class="plat-description">
+                        Le plat national du Cameroun ! Des feuilles amères mijotées avec des arachides, 
+                        de la viande ou du poisson, et des épices traditionnelles. Un vrai régal 
+                        qui vous transporte directement au cœur de l'Afrique.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="plat-card">
+                <div class="plat-image">
+                    <img src="images/poulet-dg.webp" alt="Poulet DG">
+                    <!-- Remplacez URL_DE_VOTRE_IMAGE_POULET_DG par le lien de votre photo -->
+                </div>
+                <div class="plat-content">
+                    <h3 class="plat-name">Poulet DG</h3>
+                    <p class="plat-description">
+                        Le fameux "Poulet Directeur Général" ! Un poulet sauté avec des légumes frais, 
+                        des plantains mûrs et une sauce onctueuse. Un plat festif et généreux 
+                        qui ravit tous les palais.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="plat-card">
+                <div class="plat-image">
+                    <img src="images/kondrè.webp" alt="Kondré">
+                    <!-- Remplacez URL_DE_VOTRE_IMAGE_KONDRE par le lien de votre photo -->
+                </div>
+                <div class="plat-content">
+                    <h3 class="plat-name">Kondré</h3>
+                    <p class="plat-description">
+                        Un délicieux ragoût de plantains verts mijotés dans une sauce tomate relevée, 
+                        accompagné de viande tendre. Un plat réconfortant qui vous réchauffe 
+                        le cœur et l'âme.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="story-section">
+        <div class="story-content">
+            <h2 class="section-title" style="color: #ff6b35;">Notre Histoire</h2>
+            <p class="story-text">
+                Kyshine, c'est avant tout une histoire de passion pour la cuisine camerounaise. 
+                Chaque recette est préparée selon les méthodes traditionnelles transmises de génération 
+                en génération. Mon objectif est de vous faire découvrir ou redécouvrir les saveurs 
+                authentiques du Cameroun, préparées avec soin dans une ambiance familiale et chaleureuse.
+            </p>
+            <p class="story-text">
+                <strong>Fait maison · Ingrédients frais · Saveurs authentiques</strong>
+            </p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="contact-section">
+            <h2 class="contact-title">Commandez vos plats dès maintenant !</h2>
+            <p class="contact-info">
+                📍 Decazeville, Occitanie<br>
+                Contactez-moi pour passer commande
+            </p>
+            <p class="contact-info">
+                Préparation sur commande · Disponible pour vos événements
+            </p>
+            <a href="https://wa.me/33652180275?text=Bonjour%20je%20souhaite%20passer%20une%20commande" 
+            class="cta-button"
+            target="_blank">Commander maintenant</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Kyshine - Cuisine Camerounaise Authentique</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Fait avec ❤️ à Decazeville</p>
+    </div>
+</body>
+</html>
